@@ -22,5 +22,6 @@ Quick reference for regular operations.
 4. [New Grades](https://github.com/asuc-octo/berkeleytime/wiki/Grade-Distribution)
 5. [Setting Up Forms](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Forms)
 6. [Database Migrations](https://github.com/asuc-octo/berkeleytime/wiki/Migrations)
+7. [Kubernetes Runbook](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Runbook)
 
 --------------
