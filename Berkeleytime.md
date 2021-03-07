@@ -1,6 +1,6 @@
-Welcome to the Berkeleytime Wiki! This wiki is constantly being updated with documentation on how to get started working on BerkeleyTime.
+Welcome to the Berkeleytime Wiki! This wiki is constantly being updated with documentation.
 
-To set up your local developer site, please follow this [Quick Start Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide).
+To set up your local development environment, please follow this [Quick Setup Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide).
 
 
 ### Important Info
