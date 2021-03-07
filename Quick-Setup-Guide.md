@@ -1,22 +1,19 @@
 ## Local Dev Setup
 
+This project uses [Docker](https://www.docker.com) and [Docker Compose](https://docs.docker.com/compose/) locally. If you don't know what containers are, read this [article](https://medium.freecodecamp.org/demystifying-containers-101-a-deep-dive-into-container-technology-for-beginners-d7b60d8511c1). Docker is a container platform and Docker Compose is a a tool for defining and running multi-container Docker applications. Make sure you have both installed on your computer before you start. Docker Compose comes with Docker in most cases (such as MacOS).
 
-This project uses [Docker](https://www.docker.com) and [Docker Compose](https://docs.docker.com/compose/). If you don't know what containers are, read this [article](https://medium.freecodecamp.org/demystifying-containers-101-a-deep-dive-into-container-technology-for-beginners-d7b60d8511c1). Docker is a container platform and Docker Compose is a a tool for defining and running multi-container Docker applications. Make sure you have both install on your computer before you start. Docker Compose comes with Docker in most cases (such as MacOS).
+To run Berkeleytime, make sure this repo is cloned. To boot the services, run `make up`. This will boot 3 containers (nginx, Django backend, and Node.js frontend). Wait for all containers to be ready before you proceed.
 
-To run Berkeleytime, make sure this repo is cloned. To boot the services, run `make up`. This will boot 6 containers (redis, elasticsearch, nginx, Django, Node.js). Wait for both Postgres, Django, and the Frontend to be running before you proceed. Django will say 
+Django will say 
 
     Starting development server at http://0.0.0.0:8000/
     
-And Postgres will say
-
-    LOG:  database system is ready to accept connections
-    
-And the Frontend Node server say
+And the frontend Node server will say
 
     Search for the keywords to learn more about each warning.
     To ignore, add // eslint-disable-next-line to the line before.
 
-Once the containers are up and running, you can check that the frontend is running at [http://localhost:8000](http://localhost:8000).
+Once the containers are up and running, you can check that the frontend is running at [http://localhost:8080](http://localhost:8080).
 
 To stop the cluster, **DO NOT USE CONTROL-C** or anything to stop or terminate the docker compose process. Instead use `make down` from another window to safely kill the cluster.
 
@@ -40,3 +37,5 @@ Note the container ID of the container you want. For example if you want the bac
 This executes the `bash` command inside the container. Sometimes, these containers may not have bash in which case you can try replacing it with `sh`.
 
 This is very useful when running Django commands, since Django needs a fully set up environment to run. Once you are inside a Django container, you can run a Django command like `python manage.py shell`. 
+
+Alternatively, if you are using VSCode, you can check out the Docker extension, which is really useful for monitoring the status of your containers and for getting a shell into them.
