@@ -1,13 +1,6 @@
-You can run these commands in the Google Cloud Shell terminal. 
+Run `kubectl get pods`.
 
-1. Make sure you have gcloud installed and have the correct permissions on Google Cloud. You preferably have project Owner or Editor. You can have someone who does have these permissions add your Google account.
-2. If you are not set up locally, run the following
-```
-gcloud init # log into gcloud
-gcloud components install kubectl # install kubectl, if you don't have it
-gcloud container clusters get-credentials bt-prod # grabs the credentials for our cluster; if this asks for --region or --zone, try appending --region=us-west2-a
-```
-3. You may have to run step #3 of the above anyways. Once you have the credentials, running `kubectl get pods` should show something like
+You should see something like this:
 ```
 NAME                                                        READY   STATUS      RESTARTS   AGE
 berkeleytime-prod-67bf78cfcf-bhx7p                          1/1     Running     0          12d
@@ -27,7 +20,6 @@ frontend-stage-7f477fd58-sdsj7                              1/1     Running     
 jenkins-dep-65857895bb-gpfd4                                2/2     Running     0          4d22h
 kibana-65dcf75f6b-6x46z                                     1/1     Running     0          4d22h
 ```
-The actual letters and numbers and age may vary. 
 
 ## Getting a shell into a pod.
 
