@@ -1,3 +1,7 @@
+## Setup the cluster
+TODO
+
+## Check pod statuses
 Run `kubectl get pods`.
 
 You should see something like this:
@@ -21,8 +25,7 @@ jenkins-dep-65857895bb-gpfd4                                2/2     Running     
 kibana-65dcf75f6b-6x46z                                     1/1     Running     0          4d22h
 ```
 
-## Getting a shell into a pod.
-
+## Getting a shell into a pod
 To ssh into one of these pods, get the name of the pod. It looks like `berkeleytime-stage-7fdf9fdb74-kgk9w`. Then do
 
 	kubectl exec -it berkeleytime-stage-7fdf9fdb74-kgk9w bash
