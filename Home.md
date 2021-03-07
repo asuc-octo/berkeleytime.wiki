@@ -21,5 +21,6 @@ Quick reference for regular operations.
 3. [New Semester](https://github.com/asuc-octo/berkeleytime/wiki/New-Semester-Runbook)
 4. [New Grades](https://github.com/asuc-octo/berkeleytime/wiki/Grade-Distribution)
 5. [Setting Up Forms](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Forms)
+6. [Database Migrations](https://github.com/asuc-octo/berkeleytime/wiki/Migrations)
 
 --------------
