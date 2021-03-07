@@ -16,7 +16,7 @@ Please read all of these pages upon joining the team.
 
 ### Runbooks
 Quick reference for regular operations.
-1. [Quick Setup Guide] (https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide)
+1. [Quick Setup Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide)
 2. [Updating Members and Releases](https://github.com/asuc-octo/berkeleytime/wiki/Updating-Stuff)
 3. [New Semester](https://github.com/asuc-octo/berkeleytime/wiki/New-Semester-Runbook)
 4. [New Grades](https://github.com/asuc-octo/berkeleytime/wiki/Grade-Distribution)
