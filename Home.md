@@ -5,36 +5,21 @@ Welcome to the Berkeleytime Wiki! This wiki is constantly being updated with doc
 To set up your local developer site, please follow this [Quick Start Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide).
 
 
-### Important Links
-1. [New Semester](https://github.com/asuc-octo/berkeleytime/wiki/New-Semester-Runbook)
-2. [New Grades](https://github.com/asuc-octo/berkeleytime/wiki/Grade-Distribution)
-3. [CI/CD](https://github.com/asuc-octo/berkeleytime/wiki/CI-CD)
-4. [What does the database look like?](https://github.com/asuc-octo/berkeleytime/wiki/Database-Models)
-5. [Updating API Docs](https://github.com/asuc-octo/berkeleytime/wiki/Updating-Stuff#updating-api)
-6. [Updating Members](https://github.com/asuc-octo/berkeleytime/wiki/Updating-Stuff#updating-members)
-7. [Updating Release Page](https://github.com/asuc-octo/berkeleytime/wiki/Updating-Stuff#updating-releases)
-8. [Setting Up Kubernetes](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Kubernetes)
-9. [Setting Up Forms](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Forms)
-10. [Frontend Development](https://github.com/asuc-octo/berkeleytime/wiki/Frontend-Development-Guide)
-11. [Kubernetes Architecture](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Architecture)
-12. [Kubernetes Runbook](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Playbook)
-13. [Development Flow and Practices](https://github.com/asuc-octo/berkeleytime/wiki/Development-flow)
-14. [Debugging the Backend](https://github.com/asuc-octo/berkeleytime/wiki/Debugging-the-Backend)
+### Important Info
+Please read all of these pages upon joining the team.
+1. [CI/CD](https://github.com/asuc-octo/berkeleytime/wiki/CI-CD)
+2. [What does the database look like?](https://github.com/asuc-octo/berkeleytime/wiki/Database-Models)
+3. [Frontend Development](https://github.com/asuc-octo/berkeleytime/wiki/Frontend-Development-Guide)
+4. [Kubernetes Architecture](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Architecture)
+5. [Development Flow and Practices](https://github.com/asuc-octo/berkeleytime/wiki/Development-flow)
+6. [Debugging the Backend](https://github.com/asuc-octo/berkeleytime/wiki/Debugging-the-Backend)
 
---------------
-
-### Reading Lists
-
-#### Frontend
-Quick Start Guide, Frontend Development, CI/CD, Development Flow and Practices
-
-#### Backend
-Quick Start Guide, What does the database look like?, Debugging the Backend, CI/CD, [API Docs](https://berkeleytime.com/apidocs) (the actual documentation), Development Flow and Practices
-
-#### Infra Specific 
-Kubernetes Architecture, Kubernetes Runbook, Setting Up Kubernetes
-
-#### Runbooks
-New Semester, New Grades, Updating API Docs, Updating Members, Updating Release Page, Setting Up Forms, Kubernetes Runbook
+### Runbooks
+Quick reference for regular operations.
+1. [Quick Setup Guide] (https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide)
+2. [Updating Members and Releases](https://github.com/asuc-octo/berkeleytime/wiki/Updating-Stuff)
+3. [New Semester](https://github.com/asuc-octo/berkeleytime/wiki/New-Semester-Runbook)
+4. [New Grades](https://github.com/asuc-octo/berkeleytime/wiki/Grade-Distribution)
+5. [Setting Up Forms](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Forms)
 
 --------------
