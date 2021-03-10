@@ -83,7 +83,7 @@ To create a hook, in the `info` attribute of each config add a `hooks` attribute
 info:
   unique_name: "TestForm"
   public_name: "A Test Form"
-  googlesheet_link: "https://docs.google.com/spreadsheets/d/1uQve26eg5slxDYLHaR3toeMoSOu9k7Zb7OjD7IgPIAY/edit"
+  googlesheet_link: <your sheet link>
   hooks:
     - name: auto_github_issue
       title: "A New Issue"
