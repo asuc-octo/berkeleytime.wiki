@@ -1,5 +1,5 @@
 
-Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes on the Google Kubernetes Engine. 
+Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley. 
 
 ## System Design
 
