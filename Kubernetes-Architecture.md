@@ -1,5 +1,5 @@
 
-Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley, with Google Cloud Platform as a fallback just in case. Deploying at the OCF or GCP with our [init.sh file](https://github.com/asuc-octo/berkeleytime/blob/master/infra/init.sh) requires intimate knowledge of how to deploy an open-source Kubernetes distribution with kubeadm, as well as knowing how bare-metal Kubernetes installation in general.
+Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley, with Google Cloud Platform as a fallback just in case. Deploying at the OCF or GCP with our [init.sh file](https://github.com/asuc-octo/berkeleytime/blob/master/infra/init.sh) requires intimate knowledge of how to deploy an open-source Kubernetes distribution with kubeadm, as well as knowing how bare-metal Kubernetes works in general.
 
 ## System Design
 
