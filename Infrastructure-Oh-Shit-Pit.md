@@ -1,14 +1,14 @@
 # The Oh-Shit Pit
 The "Oh-Shit Pit" is the set of feelings you get when you have an "oh shit" reaction to some bad thing in production and it makes your heart sink to the bottom of your pit
 
-Infrastructure is the last floodgate determining whether the server is in catastrophic failure mode or not. If the backend has some weird edge case that made it crash, it's not a big deal because the container can restart with something like `k exec -it deploy/bt-backend-prod` or production deploy rolled back to previous working versions
+Infrastructure is the last floodgate determining whether the server is in catastrophic failure mode or not. If the backend has some weird edge case that made it crash, it's not catastrophic because the container can restart with something like `k exec -it deploy/bt-backend-prod` or production deploy rolled back to previous working versions
 
 If core infra has failed, it's now the Wild West, all hands on deck, < more generic phrases about dire situation >
 
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
 
-Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55* file(replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated, CLI: `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -`
+Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55** file (replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated, CLI: `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -`
 
 If you're in a production trouble spot right now, try to ssh in now as that is a major baseline prerequisite. If the system is low on RAM or CPU, it could take a while
 
