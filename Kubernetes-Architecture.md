@@ -1,6 +1,23 @@
 
 Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley, with Google Cloud Platform as a fallback just in case. Deploying at the OCF or GCP with our [init.sh file](https://github.com/asuc-octo/berkeleytime/blob/master/infra/init.sh) requires intimate knowledge of how to deploy an open-source Kubernetes distribution with kubeadm, as well as knowing how bare-metal Kubernetes works in general.
 
+# Infrastructure Elephant in the Room: The Rationale Against Cloud
+Our architecture, as of now, is single-node, yet we still run Kubernetes because it:
+* is a standard and fast-growing medium for infrastructure engineers to express how resources exist
+* provides for both cloud and non-cloud setups
+* can handle adding+subtracting nodes when we decide to do so
+* provides a lot of great utility out of the box that doesn't depend on bash scripts
+
+Unless there is an extremely good reason, it's imperative we stay on Kubernetes and deploy our own self-hosted services that treat bare-metal or simple virtual machines such as OCF's hozer-55, AWS EC2, and GCP Compute Engine as first-class citizens and NOT managed Kubernetes like AWS AKS and GCP GKE
+
+Having said all that, there are some big problems that arise from running the entire show ourselves such as dynamic storage provisioning
+
+# Dynamic persistent volumes on self-hosted Kubernetes? What?
+
+Usually in a Cloud™️ setup, you depend on the closed-source provider to provide a controller that can provision your persistent storage. Unless you want to make network requests across the internet with NFS or some other network-first storage server, the best we have come up with so far is to use block storage devices that we manually requested from the Open Computing Facility. There is a single 128GB block device on hozer-55 mapped to /dev/vdb and we use a Kubernetes implementation of Ceph (software for self-hosted fault-tolerant replicated data) called **Rook** and specifically we use Ceph's RADOS Block Devices (RBD) to dynamically provision persistent volume claims (PVC) in Kubernetes in the namespace **rook-ceph**. You can learn more about **rook-ceph** [here](https://web.archive.org/web/20210404171921/https://rook.io/docs/rook/v1.5/ceph-block.html) (archive.org link in case the URL ever changes)
+
+This is not without its issues and so some disaster scenarios have been documented in the "Oh-Shit Pit"
+
 ## System Design
 
     Request --> [Nginx Ingess] 
