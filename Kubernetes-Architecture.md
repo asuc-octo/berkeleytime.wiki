@@ -1,5 +1,4 @@
-
-Berkelytime is built using microservice architecture. Microservies provide many benefits when it comes to scaling, independece, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley, with Google Cloud Platform as a fallback just in case. Deploying at the OCF or GCP with our [init.sh file](https://github.com/asuc-octo/berkeleytime/blob/master/infra/init.sh) requires intimate knowledge of how to deploy an open-source Kubernetes distribution with kubeadm, as well as knowing how bare-metal Kubernetes works in general.
+Berkelytime uses a microservices architecture. Microservices provide many benefits when it comes to scaling, independence, and control that Heroku lacks. The system is deployed with Kubernetes in Ubuntu 20.04 at the Open Computing Facility (OCF) at Berkeley, with Google Cloud Platform as a fallback just in case. Deploying at the OCF or GCP with our [init.sh file](https://github.com/asuc-octo/berkeleytime/blob/master/infra/init.sh) requires intimate knowledge of how to deploy an open-source Kubernetes distribution with kubeadm, as well as knowing how bare-metal Kubernetes works in general.
 
 # Infrastructure Elephant in the Room: The Rationale Against Cloud
 Our architecture, as of now, is single-node, yet we still run Kubernetes because it:
@@ -16,38 +15,42 @@ Having said all that, there are some big problems that arise from running the en
 
 Usually in a Cloud™️ setup, you depend on the closed-source provider to provide a controller that can provision your persistent storage. Unless you want to make network requests across the internet with NFS or some other network-first storage server, the best we have come up with so far is to use block storage devices that we manually requested from the Open Computing Facility. There is a single 128GB block device on hozer-55 mapped to /dev/vdb and we use a Kubernetes implementation of Ceph (software for self-hosted fault-tolerant replicated data) called **Rook** and specifically we use Ceph's RADOS Block Devices (RBD) to dynamically provision persistent volume claims (PVC) in Kubernetes in the namespace **rook-ceph**. You can learn more about **rook-ceph** [here](https://web.archive.org/web/20210404171921/https://rook.io/docs/rook/v1.5/ceph-block.html) (archive.org link in case the URL ever changes)
 
-This is not without its issues and so some disaster scenarios have been documented in the "Oh-Shit Pit"
+Plus we were spending over $2000/yr on GCP GKS (to have dev and prod). There isn't a great rationale for that considering the OCF is  passionate about self-hosting, manages their resources well, and the university provides networking speeds better than or equal to Cloud speeds with a Berkeley public IP address per node
+
+This is not without its issues and so some disaster help has been documented in the [Oh-Shit Pit](https://github.com/asuc-octo/berkeleytime/wiki/Infrastructure-Oh-Shit-Pit)
 
 ## System Design
 
-    Request --> [Nginx Ingess] 
+    Request --> [ingress-nginx] 
                       |
-                      |---------> [Django Web Server]
-                      |                  |-------> [Postgres Database]
-                      |                  |-------> [Redis Cache]
-                      |                  |-------> [Elasticsearch Database]
+                      |---------> [Django backend]
+                      |                  |-------> [Connects Postgres for persistent database]
+                      |                  |-------> [Connects Redis for cache]
+                      |                  |-------> [Logs to Elasticsearch via Kubernetes container logs on STDOUT, STDERR]
                       |
-                      |---------> [Node.JS Frontend Server]
+                      |---------> [Node.JS frontend]
                       |
-                      |---------> [Jenkins Instance]
+                      |---------> [GitLab]
                       |
-                      |---------> [Kibana Instance]
-                                         |-------> [Elasticsearch Database]
+                      |---------> [Kibana]
+                                         |-------> [Elasticsearch database]
+                      |
+                      |---------> [Elasticsearch]
+                                         |-------> [Elasticsearch database]
 
-The ingress is a Nginx proxy that serves as the entrypoint for all requests to our system.
+ingress-nginx serves as the entrypoint for all requests to our system
 
-A normal request for `berkeleytime.com` will be first routed to the ingress, which will route it to either the frontend or the backend. All requests to the `/api/*` path are routed to the backend, and everything else goes to the frontend.
+A normal request for `berkeleytime.com` will be first routed to the ingress, which will route it to either the frontend or the backend. All requests to the `/api/*` path are routed to the backend, and everything else goes to the frontend
 
-A staging environment is hosted at `staging.berkeleytime.com`. It uses the same cache and database as the production environment, but is useful for testing out changes to the server. All requests that to this domain get routed to the staging version of the frontend or backend.
+A staging environment is hosted at `staging.berkeleytime.com`. It uses the same cache and database as the production environment, but is useful for testing out changes to the server. All requests that to this domain get routed to the staging version of the frontend or backend
 
-A legacy site is hosted at `old.berkeleytime.com`. Any request to this URL is routed to the backend server, which serves the legacy site in its entirety, 
+GitLab is available at `berkeleytime.com/git. Requests to this path prefix route to GitLab
 
-The dashboard for Jenkins is hosted at `jenkins.berkeleytime.com`. Any request to this URL is routed to the Jenkins instance.
+Kibana is available at `berkeleytime.com/kibana`. Requests to this path prefix route to Kibana
 
-The dashboard for Kibana is hosted at `kibana.berkeleytime.com`. Any request to this URL is routed to the Kibana instance.
+Elasticsearch is a backend database based on Lucene, and Kibana is the frontend that makes data easier to work with from the user perspective
 
-
-## Kubernetes
+## Kubernetes for the first-timers
 
 Kubernetes is a container orchestrator, which is responsible for deploying and maintaining the services of your application on a multi node cluster. Kubernetes is a relativetly new concept but its very much the growing trend of industry today. Almost all new tech companies (Uber, Netflix, Lyft) are very invested in Kubernetes and use it to deploy all of their services. To get some background into microservices and containers, see these articles:
 
@@ -115,8 +118,8 @@ Jenkins runs as a separate service and pod in the cluster. It is responsible for
 
 #### Elasticsearch and Kibana
 
-Read about the ELK Stack [here](https://logz.io/learn/complete-guide-elk-stack/). We use Elasticsearch and Kibana without Logstash at Berkeleytime in ambitious projects to collect data and offer flexible search. Elasticsearch is a database that allows you to upload a massive amount of documents. These documents can be like log entries, in which case you can search through the entries to see trends in user behavior. They can also be class data, in which case search can be used to offer powerful text seraching of class descriptions. Neither of these are online right now, but are projects we are investing in currently. Kibana is a frontend that helps visualize data in Elasticsearch.
+Read about the ELK Stack [here](https://logz.io/learn/complete-guide-elk-stack/). We use Elasticsearch and Kibana without Logstash at Berkeleytime in ambitious projects to collect data and offer flexible search. Elasticsearch is a database that allows you to upload a massive amount of documents. These documents can be like log entries, in which case you can search through the entries to see trends in user behavior. They can also be class data, in which case search can be used to offer powerful text seraching of class descriptions. Neither of these are online right now, but are projects we are investing in currently. Kibana is a frontend that helps visualize data in Elasticsearch
 
 #### Cert Manager
 
-A component that is not often mentioned but is very important is the cert manager, which actually runs in a separate namespace. It is responsible for issuing the TLS certificates that allow secure connections to berkeleytime.com. We use a standard component that is deployed through Helm and our certificates are signed by Let's Encrypt. For more info, see [Kubernetes Playbook](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Playbook).
+A component that is not often mentioned but is very important is the cert manager, which actually runs in a separate namespace. It is responsible for issuing the TLS certificates that allow secure connections to berkeleytime.com. We use a standard component that is deployed through Helm and our certificates are signed by Let's Encrypt. For more info, see [Kubernetes Playbook](https://github.com/asuc-octo/berkeleytime/wiki/Kubernetes-Playbook)
