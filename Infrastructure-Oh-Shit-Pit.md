@@ -3,7 +3,7 @@ The "Oh-Shit Pit" is the set of feelings you get when you have an "oh shit" reac
 
 Infrastructure is the last floodgate determining whether the server is in catastrophic failure mode or not. If the backend has some weird edge case that made it crash, it's not catastrophic because the container can restart with something like `k exec -it deploy/bt-backend-prod` or production deploy rolled back to previous working versions
 
-If core infra has failed, it's now the Wild West, all hands on deck, < more generic phrases about dire situation >
+If core infra has failed, it's now the Wild West, all hands on deck, *< more generic phrases to express dire situation >*
 
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
