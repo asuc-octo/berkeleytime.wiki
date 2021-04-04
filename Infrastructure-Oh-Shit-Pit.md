@@ -38,7 +38,7 @@ It's hard to get a functioning Elasticsearch while imposing absolute resource li
 If possible, `ssh root@berkeleytime.com -t 'pgrep -af elasticsearch | grep -v bash | cut -d" " -f1 | xargs -r kill -9 && kubectl scale --replicas=0 deploy/bt-elasticsearch'`. Diagnose RAM and CPU usage with `free -m`, `htop -s PERCENT_CPU`, `htop -s PERCENT_MEM`, or `ps aux | sort -n -k 3`. If it's not elasticsearch, you should be comfortable diagnosing which resource is deprived and how to temporarily free up that resource to buy extra time
 
 ## Help x2! I really can't ssh into the node, there's no way to communicate
-This is a worst-case scenario. Message one of the site managers at OCF (fco.slack.com) with the Berkeleytime Slack (berkeleytime@ocf.berkeley.edu) account to get help
+This is a worst-case scenario. Message one of the site managers at OCF (fco.slack.com) with the Berkeleytime Slack (berkeleytime@ocf.berkeley.edu) account to get help. Credentials: `gsutil cp gs://berkeleytime-218606/secrets/ocf-slack -`
 
 ## GitLab doesn't respond or something is wrong with the CI/CD pipeline
 Troubleshoot with `k logs -f deploy/bt-gitlab`, `k exec -it deploy/bt-gitlab -- gitlab-ctl status` or `k rollout restart deploy/bt-gitlab`. Once GitLab is at least running, try to investigate at `berkeleytime.com/git`
@@ -61,10 +61,10 @@ k -n rook-ceph delete po --all # makes Rook detect the device faster
 ```
 
 ## This is a weird process
-It's true. But going off GCP, fulfilling a greater hardware demand, and rolling everything yourself is a tough game, and low-level file systems are tried and proven. All suggestions welcome, help improve stability
+It's true. But moving out of GCP GKE, fulfilling 2x greater hardware demand, and rolling everything yourself is a mixed game with ups and downs, and low-level file systems are tried and proven. All suggestions welcome, help improve stability
 
 # Cool Tricks
-Even while Kubernetes file storage is very high-level, there are some really cool things you can do from being able to mount a regular raw image and do low-level things, like:
-- converting the img filesystem from ext4 to XFS in-place: `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); fstransform $DEVICE ext4` which you can then import to Rook after Rook cluster YAML has been changed to use XFS instead of ext4
-- `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); dd if=/dev/zero bs=1GB count=<number of GB to add> >> $SNAP; resize2fs $DEVICE` to manually resize a raw image—can import to Rook as long as the PVC in Kubernetes has been resized to the new size's exact number of bytes
+Even while Kubernetes file storage is high-level, there are some cool things you can do from being able to mount a regular raw image and do low-level things, like:
+- converting the raw img's filesystem from ext4 to XFS in-place: `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); fstransform $DEVICE ext4` which you can then import to Rook after Rook cluster YAML has been changed to use XFS instead of ext4
+- `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); dd if=/dev/zero bs=1GB count=<number of GB to add> >> $SNAP; resize2fs $DEVICE` to manually resize a raw image. Import to Rook/Kubernetes will work as long as PVC in Kubernetes has been resized to the new size, exact number of bytes required
 - `losetup -d $DEVICE` to remove virtual block devices
