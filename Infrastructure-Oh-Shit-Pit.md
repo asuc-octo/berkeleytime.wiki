@@ -15,7 +15,7 @@ If you're in a production trouble spot right now, try to ssh in now as that is a
 If you can't even ssh, have the node reset by OCF or stop it on GCP `gcloud compute instances reset bt-gcp`
 
 ## Why isn't Postgres starting or responding? And why is the Elasticsearch container failing to start?
-Both rely on a persistent disk. If all files in PVCs inside containers are inaccessible inside the containers (can't mount, can't read/write), there's a good chance there's a problem with Rook. `k -n rook-ceph get po` to see all the pods in the Rook namespace
+Both rely on a persistent disk. If all files in PVCs inside containers are inaccessible (can't mount, can't read/write), there's a good chance there's a problem with Rook. `k -n rook-ceph get po` to see all the pods in the Rook namespace
 
 One example troubleshooting step is to just restart the Object Storage Daemon (OSD) that is responsible for the actual handling of files in PVCs `k -n rook-ceph rollout restart deploy/rook-ceph-osd-0`
 
