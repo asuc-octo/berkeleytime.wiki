@@ -65,4 +65,4 @@ It's true. But going off GCP, fulfilling a greater hardware demand, and rolling 
 Even while Kubernetes file storage is very high-level, there are some really cool things you can do from being able to mount a regular raw image and do low-level things, like:
 - converting the img filesystem from ext4 to XFS in-place: `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); fstransform $DEVICE ext4` which you can then import to Rook after Rook cluster YAML has been changed to use XFS instead of ext4
 - `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); dd if=/dev/zero bs=1GB count=<number of GB to add> >> $SNAP; resize2fs $DEVICE` to manually resize a raw image—can import to Rook as long as the PVC in Kubernetes has been resized to the new size's exact number of bytes
-- `losetup -d $DEVICE` to remove a virtual block device
+- `losetup -d $DEVICE` to remove virtual block devices
