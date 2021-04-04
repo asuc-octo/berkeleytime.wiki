@@ -8,6 +8,8 @@ If core infra has failed, it's now the Wild West, all hands on deck, < more gene
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
 
+Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55* file(replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated, CLI: `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -`
+
 If you're in a production trouble spot right now, try to ssh in now as that is a major baseline prerequisite. If the system is low on RAM or CPU, it could take a while
 
 If you can't even ssh, have the node reset by OCF or stop it on GCP `gcloud compute instances reset bt-gcp`
@@ -36,7 +38,7 @@ It's hard to get a functioning Elasticsearch while imposing absolute resource li
 If possible, `ssh root@berkeleytime.com -t 'pgrep -af elasticsearch | grep -v bash | cut -d" " -f1 | xargs -r kill -9 && kubectl scale --replicas=0 deploy/bt-elasticsearch'`. Diagnose RAM and CPU usage with `free -m`, `htop -s PERCENT_CPU`, `htop -s PERCENT_MEM`, or `ps aux | sort -n -k 3`. If it's not elasticsearch, you should be comfortable diagnosing which resource is deprived and how to temporarily free up that resource to buy extra time
 
 ## Help x2! I really can't ssh into the node, there's no way to communicate
-This is a worst-case scenario. Message one of the site managers at OCF (fco.slack.com) with the Berkeleytime Slack (berkeleytime@ocf.berkeley.edu) account to get help. Login credentials can be found at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org (replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account) for `ocf-slack` file
+This is a worst-case scenario. Message one of the site managers at OCF (fco.slack.com) with the Berkeleytime Slack (berkeleytime@ocf.berkeley.edu) account to get help
 
 ## GitLab doesn't respond or something is wrong with the CI/CD pipeline
 Troubleshoot with `k logs -f deploy/bt-gitlab`, `k exec -it deploy/bt-gitlab -- gitlab-ctl status` or `k rollout restart deploy/bt-gitlab`. Once GitLab is at least running, try to investigate at `berkeleytime.com/git`
