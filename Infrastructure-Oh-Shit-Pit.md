@@ -10,7 +10,7 @@ note: `k` is bash aliased to `kubectl`
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
 
-Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55** file (replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated, CLI: `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -` to print the credentials to STDOUT (your terminal window)
+Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55** file (replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated (`gcloud auth login` to have easy CLI-access to gcloud resources): `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -` to print the credentials to STDOUT (your terminal window)
 
 If you're in a production trouble spot right now, try to ssh in now as that is a major baseline prerequisite. If the system is low on RAM or CPU, it could take a while
 
