@@ -5,7 +5,7 @@ Infrastructure is the last floodgate determining whether the server is in catast
 
 If core infra has failed, it's now the Wild West, all hands on deck, *< more generic phrases to express dire situation >*
 
-note: 'k' is bash aliased to 'kubectl'
+note: `k` is bash aliased to `kubectl`
 
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
