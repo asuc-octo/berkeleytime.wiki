@@ -16,7 +16,8 @@ To create a new form, follow these steps
 2. Decide on a public name (the title of the form shown to users) and an optional description
 3. Navigate to the Berkeleytime drive and look for a folder named InternalSubmissionForms. Create a new spread sheet in that folder and grab the url of that spread sheet.
 4. If this form allows for file uploads, also create a folder in InternalSubmissionForms. Note the name of the folder you created.
-5. Now add the info field to the config, which should look like this
+5. Share your form with **bt-backend-prod@berkeleytime-218606.iam.gserviceaccount.com** and **bt-backend-staging@berkeleytime-218606.iam.gserviceaccount.com**
+6. Now add the info field to the config, which should look like this
 
 ```
 info:
