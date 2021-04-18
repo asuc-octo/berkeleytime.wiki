@@ -36,13 +36,11 @@ Please do this on a new branch off of MASTER!
 
 4. Update `berkeleytime/config/general.py`. Make sure you update everything in this file!!!
 
-5. Run make up, and ssh into the backend docker container. Run the update job (update-data.sh) and make sure everything works.
+5. Run make up, and ssh into the backend docker container. Run the update job (update-data.sh) and make sure everything works. Then deploy to staging.
 
 6. Open a pull request for the branch and get it approved/merged to master.
 
-7. Deploy master to production. There is only one database, so you can skip staging since staging uses the same database as production. Just make sure you're 100% confident the configs are set correctly. You can use `grep` to look for any missed instances of the previous semester to update.
-
-8. Nervously wait and see if things break in production. Alternatively, run it on prod yourself. If nothing breaks, 🍾🥂!
+7. Nervously wait and see if things break in production. Alternatively, run it on prod yourself. If nothing breaks, 🍾🥂!
 
 ### Troubleshooting
 1. API keys: Make sure the environment variables for SIS_COURSE_APP_ID and SIS_CLASS_APP_ID are set. 
