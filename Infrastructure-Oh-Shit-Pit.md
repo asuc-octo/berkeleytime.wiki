@@ -1,11 +1,15 @@
 # Oh-Shit Pit
-The "Oh-Shit Pit" is the set of feelings you get when you have an "oh shit" reaction to some bad thing in production and it makes your heart sink to the bottom of your pit
+The "Oh-Shit Pit" is the set of feelings you get when you have an "oh shit" reaction to some bad thing in production and it makes your heart sink to the bottom pit of your stomach
 
 Infrastructure is the last floodgate determining whether the server is in catastrophic failure mode or not. If the backend has some weird edge case that made it crash, it's not catastrophic because the container can restart with something like `k exec -it deploy/bt-backend-prod` or production deploy rolled back to previous working versions
 
 If core infra has failed, it's now the Wild West, all hands on deck, *< more generic phrases to express dire situation >*
 
-note: `k` is bash aliased to `kubectl`
+note: references to `k` is a bash alias to `kubectl`
+
+Assuming proper notification channels, [status.berkeleytime.com](https://status.berkeleytime.com) aids in automatically detecting issues ([@kevinzwang](https://github.com/kevinzwang) initialized in [#451](https://github.com/asuc-octo/berkeleytime/pull/451) [449](https://github.com/asuc-octo/berkeleytime/pull/449))
+
+![image](https://user-images.githubusercontent.com/22272118/115147175-97b2dd00-a00e-11eb-96bc-b7fcf9ac2d90.png)
 
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
@@ -19,7 +23,11 @@ If you can't even ssh, have the node reset by OCF or stop it on GCP `gcloud comp
 ## Why isn't Postgres starting or responding? And why is the Elasticsearch container failing to start?
 Both rely on a persistent disk. If all files in PVCs inside containers are inaccessible (can't mount, can't read/write), there's a good chance there's a problem with Rook. `k -n rook-ceph get po` to see all the pods in the Rook namespace
 
-One example troubleshooting step is to just restart the Object Storage Daemon (OSD) that is responsible for the actual handling of files in PVCs `k -n rook-ceph rollout restart deploy/rook-ceph-osd-0`
+One example troubleshooting step is to just restart the Object Storage Daemon (OSD) responsible for the actual handling of files in PVCs `k -n rook-ceph rollout restart deploy/rook-ceph-osd-0`
+
+The namespace **rook-ceph** refers to **Rook**, the Kubernetes operator for rolling your own storage on bare-metal-like nodes, and **Ceph**, the open-source object storage system that knows how to use block storage really well in an (ideally) distributed cluster
+
+Knowing more than that requires deep rabbit-hole search engine-ing on distributed file systems (e.g. CephFS vs RADOS Block Devices, or Ceph vs GlusterFS)
 
 ## How do we back up the application's persistent files?
 [Nightly](https://github.com/asuc-octo/berkeleytime/blob/a49ae44c13f957979ea718ca68042f8e36284a38/infra/backup/index.js), we use a rook-ceph utility pod to pipe to a file in Google Cloud Storage (GCS) thereby making an offline backup that can import into Kubernetes
@@ -28,9 +36,9 @@ With a little bit of jank, here is how a manual restore might look like:
 
 ![image](https://user-images.githubusercontent.com/22272118/113522148-232e6780-9553-11eb-97d3-a3212ca242b8.png)
 
-A PNG image is pasted and the above commands are not in text format is because with this kind of interaction, you **really** need to understand at a lower-level what is happening if you do a manual import from our gzip backup. Copy-pasting without understanding is not the way to go in this situation.
+A PNG image is pasted and the above commands are not in text format because with this kind of interaction, you **really** need to understand at a lower-level what is happening if you do a manual import from our gzip backup. It's hard to copy-paste on purpose.
 
-It's worth testing this process on PVC `bt-psql-staging` so that on the unfortunate day you have to do it on `bt-gitlab`, `bt-psql-prod`, or `bt-elasticsearch`, you'll be familiar with the procedure (🤞 if you're here looking for guidance mid-crisis and haven't explored before). We do not use Kubernetes's [PVC snapshot and restore](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) because pulling slices of application data out of self-hosted storage and pushing it to reliable storage so that we can one day use it in a catastrophic scenario is the raison d'être for making back-ups. As of now, the VolumeSnapshot resource in Kubernetes doesn't provide an easy way to get your persistent files into and out of the cluster. If single-node Kubernetes fails entirely and the backup can't be accessed, that presents a nightmare scenario for failover
+It's worth testing this process on a test PVC (`bt-psql-staging`) so that on the unfortunate day you have to do it on `bt-gitlab`, `bt-psql-prod`, or `bt-elasticsearch`, you'll be familiar with the procedure (🤞 if you're here looking for guidance mid-crisis and haven't explored before). We do not use Kubernetes's [PVC snapshot and restore](https://kubernetes.io/docs/concepts/storage/volume-snapshots/) because pulling slices of application data out of self-hosted storage and pushing it to reliable storage so that we can one day use it in a catastrophic scenario is the raison d'être for making back-ups. As of now, the VolumeSnapshot resource in Kubernetes doesn't provide an easy way to get your persistent files into and out of the cluster. If single-node Kubernetes fails entirely and the backup can't be accessed, that presents a nightmare scenario for failover
 
 The exported gzip made via `deploy/rook-ceph-tools` can mount as an ordinary ext4 volume, which is a big deal for working with UNIX files. To inspect the files, you can do `export SNAP=snapshot_xyz.img.gz; gunzip $SNAP`, and `mount -o x-mount.mkdir -t ext4 <snapshot_xyz.img> hello-world`. To unmount a raw image once done, `umount hello-world`.
 
@@ -49,7 +57,7 @@ Troubleshoot with `k logs -f deploy/bt-gitlab`, `k exec -it deploy/bt-gitlab -- 
 If Elasticsearch is working, berkeleytime.com/kibana
 
 ## Is it safe to wipe /dev/vdb (vdb may be something else, check with fdisk -l)?
-Yes. Note this block device is the literal entirety of where data in Kubernetes persistent volumes is stored. If you wipe all info from this device, make sure to delete Ceph volume mappings, zero the block device, and restore all backups
+Yes. Note this block device is the literal entirety of where persistent application data in Kubernetes PVCs is stored. If you wipe all info from this device, make sure to triple check some good backups exist in cloud storage, then you can delete Ceph volume mappings, zero the block device, and restore said backups
 ```
 zap() {
   echo "Clearing /dev/mapper/ceph-* ..."
@@ -63,7 +71,7 @@ k -n rook-ceph delete po --all # makes Rook detect the device faster
 ```
 
 ## This is a weird process
-It's true. But moving out of GCP GKE, fulfilling 2x greater hardware demand, and rolling everything yourself is a mixed game with ups and downs, and low-level file systems are tried and proven. All suggestions welcome, help improve stability
+It's true. But moving out of GCP GKE, fulfilling 2x greater hardware demand, and rolling everything yourself is a mixed game with ups and downs, and low-level file systems are tried and proven. It's extremely easy to move file systems across virtual machines, but it's not easy to move a proprietary storage system with massive cloud vendor lock-in. Having said that—all suggestions welcome, please help improve stability
 
 # Cool Tricks
 Even while Kubernetes file storage is high-level, there are some cool things you can do from being able to mount a regular raw image and do low-level things, like:
