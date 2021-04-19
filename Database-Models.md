@@ -1,7 +1,3 @@
-# Database Models
-
-This documentation describes the database models in the Catalog app.
-
 ![NoSleep](https://33.media.tumblr.com/c9a22d03a9982a451858033fbda59c57/tumblr_nbqqrv7Fml1ryzyomo1_500.gif)
 
 ### Course
