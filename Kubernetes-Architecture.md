@@ -32,19 +32,16 @@ This is not without its issues and so some disaster help has been documented in 
                       |
                       |---------> [GitLab]
                       |
-                      |---------> [Kibana]
-                                         |-------> [Elasticsearch database]
-                      |
-                      |---------> [Elasticsearch]
+                      |---------> [Kibana (protected)]
                                          |-------> [Elasticsearch database]
 
 ingress-nginx serves as the entrypoint for all requests to our system
 
-A normal request for `berkeleytime.com` will be first routed to the ingress, which will route it to either the frontend or the backend. All requests to the `/api/*` path are routed to the backend, and everything else goes to the frontend
+A normal request for `berkeleytime.com` will be first routed to the ingress, which will route it to either the frontend or the backend. All requests to the `/api/*` path are routed to the backend, `/kibana` and `/git` are routed appropriately, and everything else goes to the frontend.
 
-A staging environment is hosted at `staging.berkeleytime.com`. It uses the same cache and database as the production environment, but is useful for testing out changes to the server. All requests that to this domain get routed to the staging version of the frontend or backend
+A staging environment is hosted at `staging.berkeleytime.com`. It uses the same cache and database as the production environment, but is useful for testing out changes to the server. All requests that to this domain get routed to the staging version of the frontend or backend. Additionally, a configurable number of branches will be deployed automatically for development purposes (tricycle).
 
-GitLab is available at `berkeleytime.com/git. Requests to this path prefix route to GitLab
+GitLab is available at `berkeleytime.com/git`. Requests to this path prefix route to GitLab
 
 Kibana is available at `berkeleytime.com/kibana`. Requests to this path prefix route to Kibana
 
@@ -88,7 +85,7 @@ Helm is not a Kubernetes component but it is a package manager for Kubernetes. I
 
 #### Berkeleytime API Server
 
-The backend web server is the central component of the entire cluster. At any time, there are 3 or more pods, each running an identical version of the production server. Most requests to Berkeleytime will be serviced by one of the servers. There is additionally one separate staging server running it is own pod, under a separate staging service.
+The backend web server is the central component of the entire cluster. At any time, there is one staging deployment and one production deployment, each configured to run just one replica.
 
 #### Frontend NodeJS Server
 
@@ -96,7 +93,7 @@ The frontend server is a Node server that returns a webpacked version of the Rea
 
 #### Postgres
 
-Postgres is a central component of Django and is the backing object datastore that is used to store Django models. We used a hosted version of Django run on Google Cloud SQL instead of running Postgres ourselves. This provides safety as we never want to delete this Postgres server in the event we delete the cluster. This also provides snap shotting of the data in order to maintain backups.
+Postgres is our source-of-truth data store. We used to run a GCP Cloud SQL instance, but we now run our own instance and maintain backups.
 
 #### Redis
 
@@ -104,21 +101,21 @@ Redis is the caching server used by both the production and staging environments
 
 #### Nightly CRON Job
 
-A 2 AM nightly cron job runs commands from the Django server that updates the database with the latest course and enrollment data from SIS. This job runs from the production image (meaning it runs the code that is in the production branch). It simply executes the file located at `/berkeleytime/update-data.sh` of the production branch, which of writing executes
+A 2 AM nightly cron job runs commands from the Django server that updates the database with the latest course and enrollment data from SIS. It simply executes the file located at `/berkeleytime/update-data.sh` of the production branch, which of writing executes
 
     python manage.py course
-    python manage.py schedule
-    python manage.py playlist
+    python manage.py class
+    python manage.py playlist --refresh
 
-You can check out what each of these commands do specifically in `/berkeleytime/berkeleytime/management/commands/`. 
+You can check out what each of these commands do specifically in `/backend/berkeleytime/management/commands/`. 
 
-#### Jenkins
+#### GitLab
 
-Jenkins runs as a separate service and pod in the cluster. It is responsible for build images and deploying pods whenever a change is detected to the master or production branch.
+GitLab runs as a separate service and pod in the cluster. It is responsible for building images and deploying pods whenever a change is detected in a source branch.
 
-#### Elasticsearch and Kibana
+#### Elastic Stack
 
-Read about the ELK Stack [here](https://logz.io/learn/complete-guide-elk-stack/). We use Elasticsearch and Kibana without Logstash at Berkeleytime in ambitious projects to collect data and offer flexible search. Elasticsearch is a database that allows you to upload a massive amount of documents. These documents can be like log entries, in which case you can search through the entries to see trends in user behavior. They can also be class data, in which case search can be used to offer powerful text seraching of class descriptions. Neither of these are online right now, but are projects we are investing in currently. Kibana is a frontend that helps visualize data in Elasticsearch
+Read about the ELK/Elastic stack [here](https://www.elastic.co/what-is/elk-stack). We use the Elastic stack at Berkeleytime for application logging and monitoring.
 
 #### Cert Manager
 
