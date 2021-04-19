@@ -1,5 +1,3 @@
-# Frontend Development
-
 Welcome to the guide for developing on the BerkeleyTime Frontend. As of Spring of 2019, the frontend has been moved off of Django templating and converted to an independently run React application. All files for the frontend can be found in the `berkeleytime/frontend` folder.
 
 ## Architecture Overview
