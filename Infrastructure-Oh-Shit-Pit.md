@@ -14,7 +14,7 @@ Assuming proper notification channels, [status.berkeleytime.com](https://status.
 ## Get into the Kubernetes environment
 You can troubleshoot by first getting into the cluster: `ssh root@berkeleytime.com`
 
-Login credentials at https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org in the **ocf-vm-hozer-55** file (replace octo-berkeleytime@asuc.org with your Berkeley.edu address if you access GCS through that account). If already gcloud-authenticated (`gcloud auth login` to have easy CLI-access to gcloud resources): `gsutil cp gs://berkeleytime-218606/secrets/ocf-vm-hozer-55 -` to print the credentials to STDOUT (your terminal window)
+Login credentials at [https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=YOUR-EMAIL-HERE](https://console.cloud.google.com/storage/browser/berkeleytime-218606/secrets?prefix=&project=berkeleytime-218606&authuser=octo.berkeleytime@asuc.org) in the **ocf-vm-hozer-55** file or do it [the CLI way](https://github.com/asuc-octo/berkeleytime/wiki/OCF-Slack)
 
 If you're in a production trouble spot right now, try to ssh in now as that is a major baseline prerequisite. If the system is low on RAM or CPU, it could take a while
 
@@ -29,7 +29,7 @@ The namespace **rook-ceph** refers to **Rook**, the Kubernetes operator for roll
 
 Knowing more than that requires deep rabbit-hole search engine-ing on distributed file systems (e.g. CephFS vs RADOS Block Devices, or Ceph vs GlusterFS)
 
-## How do we back up the application's persistent files?
+## How to backup/restore the application layers's persistent files?
 [Nightly](https://github.com/asuc-octo/berkeleytime/blob/a49ae44c13f957979ea718ca68042f8e36284a38/infra/backup/index.js), we use a rook-ceph utility pod to pipe to a file in Google Cloud Storage (GCS) thereby making an offline backup that can import into Kubernetes
 
 With a little bit of jank, here is how a manual restore might look like:
@@ -48,7 +48,7 @@ It's hard to get a functioning Elasticsearch while imposing absolute resource li
 If possible, `ssh root@berkeleytime.com -t 'pgrep -af elasticsearch | grep -v bash | cut -d" " -f1 | xargs -r kill -9 && kubectl scale --replicas=0 deploy/bt-elasticsearch'`. Diagnose RAM and CPU usage with `free -m`, `htop -s PERCENT_CPU`, `htop -s PERCENT_MEM`, or `ps aux | sort -n -k 3`. If it's not elasticsearch, you should be comfortable diagnosing which resource is deprived and how to temporarily free up that resource to buy extra time
 
 ## Help x2! I really can't ssh into the node, there's no way to communicate
-This is a worst-case scenario. Message one of the site managers at OCF (fco.slack.com) with the Berkeleytime Slack (berkeleytime@ocf.berkeley.edu) account to get help. Credentials: `gsutil cp gs://berkeleytime-218606/secrets/ocf-slack -`
+This is a worst-case scenario. Message one of the site managers at OCF, [https://github.com/asuc-octo/berkeleytime/wiki/OCF-Slack](instructions)
 
 ## GitLab doesn't respond or something is wrong with the CI/CD pipeline
 Troubleshoot with `k logs -f deploy/bt-gitlab`, `k exec -it deploy/bt-gitlab -- gitlab-ctl status` or `k rollout restart deploy/bt-gitlab`. Once GitLab is at least running, try to investigate at `berkeleytime.com/git`
@@ -71,10 +71,10 @@ k -n rook-ceph delete po --all # makes Rook detect the device faster
 ```
 
 ## This is a weird process
-It's true. But moving out of GCP GKE, fulfilling 2x greater hardware demand, and rolling everything yourself is a mixed game with ups and downs, and low-level file systems are tried and proven. It's extremely easy to move file systems across virtual machines, but it's not easy to move a proprietary storage system with massive cloud vendor lock-in. Having said that—all suggestions welcome, please help improve stability
+It's true. Moving out of GCP GKE, fulfilling 2x greater hardware demand, and rolling everything yourself has its ups and downs. Overall, it's easy to move file systems across virtual machines, but it's not easy to move a proprietary storage system with massive cloud vendor lock-in. Having said that, all suggestions welcome, please suggest ways to improve stability
 
-# Cool Tricks
-Even while Kubernetes file storage is high-level, there are some cool things you can do from being able to mount a regular raw image and do low-level things, like:
+# Random Cool Tricks
+Even while Kubernetes file storage is fairly abstracted, there are some cool things you can do from being able to mount a regular raw image and do low-level things using Rook-Ceph, like:
 - converting the raw img's filesystem from ext4 to XFS in-place: `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); fstransform $DEVICE ext4` which you can then import to Rook after Rook cluster YAML has been changed to use XFS instead of ext4
 - `export SNAP=snapshot_xyz.img; export DEVICE=$(losetup --partscan --find --show "$SNAP"); dd if=/dev/zero bs=1GB count=<number of GB to add> >> $SNAP; resize2fs $DEVICE` to manually resize a raw image. Import to Rook/Kubernetes will work as long as PVC in Kubernetes has been resized to the new size, exact number of bytes required
 - `losetup -d $DEVICE` to remove virtual block devices
