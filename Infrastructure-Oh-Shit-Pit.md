@@ -1,4 +1,4 @@
-Do not use `sudo reboot` when on the OCF node, use `echo b > /proc/sysrq-trigger`
+Do not use `sudo reboot` when on the OCF node, use `echo b > /proc/sysrq-trigger`. Using the former results in a long hang-time, and we suspect this is due to OCF's VM setup
 
 # Oh-Shit Pit
 The "Oh-Shit Pit" is the set of feelings you get when you have an "oh shit" reaction to some bad thing in production and it makes your heart sink to the bottom pit of your stomach 💔
