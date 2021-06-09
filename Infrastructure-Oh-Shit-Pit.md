@@ -23,16 +23,16 @@ If you're in a production trouble spot right now, try to ssh in now as that is a
 If you can't even ssh, have the node reset by OCF or stop it on GCP `gcloud compute instances reset bt-gcp`
 
 ## Why isn't Postgres starting or responding? And why is the Elasticsearch container failing to start?
-Both rely on a persistent disk. If all files in PVCs inside containers are inaccessible (can't mount, can't read/write), there's a good chance there's a problem with Rook. `k -n rook-ceph get po` to see all the pods in the Rook namespace
+Both rely on a persistent disk. If all files in PVCs inside containers are inaccessible (can't mount, can't read/write), there's a good chance there's a problem with Rook. `k -n rook get po` to see all the pods in the Rook namespace
 
-One example troubleshooting step is to just restart the Object Storage Daemon (OSD) responsible for the actual handling of files in PVCs `k -n rook-ceph rollout restart deploy/rook-ceph-osd-0`
+One example troubleshooting step is to just restart the Object Storage Daemon (OSD) responsible for the actual handling of files in PVCs `k -n rook rollout restart deploy/rook-ceph-osd-0`
 
-The namespace **rook-ceph** refers to **Rook**, the Kubernetes operator for rolling your own storage on bare-metal-like nodes, and **Ceph**, the open-source object storage system that knows how to use block storage really well in an (ideally) distributed cluster
+The namespace **rook** refers to **Rook**, the Kubernetes operator for rolling your own storage on bare-metal-like nodes, and **Ceph**, the open-source object storage system that knows how to use block storage really well in an (ideally) distributed cluster
 
 Knowing more than that requires deep rabbit-hole search engine-ing on distributed file systems (e.g. CephFS vs RADOS Block Devices, or Ceph vs GlusterFS)
 
 ## How to backup/restore the application layers's persistent files?
-[Nightly](https://github.com/asuc-octo/berkeleytime/blob/a49ae44c13f957979ea718ca68042f8e36284a38/infra/backup/index.js), we use a rook-ceph utility pod to pipe to a file in Google Cloud Storage (GCS) thereby making an offline backup that can import into Kubernetes
+[Nightly](https://github.com/asuc-octo/berkeleytime/blob/a49ae44c13f957979ea718ca68042f8e36284a38/infra/backup/index.js), we use a rook utility pod to pipe to a file in Google Cloud Storage (GCS) thereby making an offline backup that can import into Kubernetes
 
 With a little bit of jank, here is how a manual restore might look like:
 
@@ -69,7 +69,7 @@ zap() {
   dd if=/dev/zero of="$1" bs=1M
 }
 zap /dev/vdb
-k -n rook-ceph delete po --all # makes Rook detect the device faster
+k -n rook delete po --all # makes Rook detect the device faster
 ```
 
 ## This is a weird process
