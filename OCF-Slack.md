@@ -26,7 +26,7 @@ The credentials file is secrets/ocf-slack
 It's fine to save credentials files temporarily, but please delete it afterwards, use the CLI way to get credentials, or have your own secure password manager to save it (not txt files on your Desktop or sticky notes)
 
 
-For the sake of not weirding people out, if you contact OCF on their [Slack](fco.slack.com), set a temporary profile status with your info
+For the sake of not weirding people out, if you contact OCF on their [Slack](https://fco.slack.com), set a temporary profile status with your info
 
 ![Screen Shot 2021-04-26 at 18 57 40](https://user-images.githubusercontent.com/22272118/116173736-f0930d00-a6c1-11eb-8c76-d3930f9a34c6.png)
 ![Screen Shot 2021-04-26 at 18 57 52](https://user-images.githubusercontent.com/22272118/116173740-f1c43a00-a6c1-11eb-977a-08af0058fb6a.png)
