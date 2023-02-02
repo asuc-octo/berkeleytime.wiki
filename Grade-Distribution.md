@@ -4,12 +4,12 @@ To update grades, first retrieve the grade data from CalAnswers.
 
 0. Go to CalAnswers dashboard https://caauth.berkeley.edu/dashboard and request "Global Dashboards Access" for "Type of Access"
 1. Log into http://calanswers.berkeley.edu and select Course Grade Distribution.
-2. To down course grades for a semester (i.e. Fall 2018), filter by the following:
+2. To download course grades for a semester (i.e. Fall 2018), filter by the following:
 - Semester: Fall 2018
 - Course Level: lower, upper
 - Everything Else: deselect everything for all
 3. Apply, then at the bottom, pick Export -> csv
-4. Save as `Fall2018under.csv` in `berkeleytime/berkeleytime/data/service/reader/grades/raw/`
+4. Save as `Fall2018under.csv` in `berkeleytime/backend/grades/resource/raw/`
 5. Do the same for Course Level: grad and save as `Fall2018grad.csv`
 6. In `berkeleytime/berkeleytime/data/service/reader/grades/writer.py`, make sure `'2018'` is in the list `years`.
 7. Run `python manage.py translate-grades`.
