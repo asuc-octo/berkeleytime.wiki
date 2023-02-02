@@ -13,7 +13,7 @@ To update grades, first retrieve the grade data from CalAnswers.
 5. Do the same for Course Level: grad and save as `Fall2018grad.csv`
 6. In `berkeleytime/berkeleytime/data/service/reader/grades/writer.py`, make sure `'2018'` is in the list `years`.
 7. Run `python manage.py translate-grades`.
-- If there is an error complaining about a department name, fix it in `berkeleytime/berkeleytime/mondaine/config/abbreviation.yaml`
+- If there is an error complaining about a department name, fix it in `backend/playlist/utils/config/abbreviation.yaml`
 - Or use the flag `--skip-broken` with `translate-grades`.
 8. This generates a new file `fall_2018.csv` in `berkeleytime/berkeleytime/data/service/reader/grades/formatted/`
 9. Commit and push these changes to staging.
