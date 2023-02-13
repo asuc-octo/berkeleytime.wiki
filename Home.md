@@ -1,6 +1,6 @@
-Welcome to the Berkeleytime Wiki! This wiki is constantly being updated with documentation.
+Welcome to the Berkeleytime Wiki! This wiki is currently out of date.
 
-To set up your local development environment, please follow this [Quick Setup Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide).
+Internally, to set up your local development environment, please follow this [Quick Setup Guide](https://github.com/asuc-octo/berkeleytime/wiki/Quick-Setup-Guide).
 
 
 ### Important Info
