@@ -16,11 +16,11 @@ To update grades, first retrieve the grade data from CalAnswers.
 3. Apply, then at the bottom, pick Export -> csv
 4. Save as `fall_2018_under.csv` in `berkeleytime/backend/grades/resource/raw/`
 5. Do the same for Course Level: grad and save as `fall_2018_grad.csv`
-6. ~In `berkeleytime/berkeleytime/data/service/reader/grades/writer.py`, make sure `'2018'` is in the list `years`.~
+6. NOTE: On Mac OS a .DS_Store file may be created (it is a hidden file), make sure to remove this file before going on to the next step!
 7. Run `python manage.py translate-grades`.
 - If there is an error complaining about a department name, fix it in `backend/playlist/utils/config/abbreviation.yaml`
 - Or use the flag `--skip-broken` with `translate-grades`.
-8. This generates a new file `fall_2018.csv` in `berkeleytime/berkeleytime/data/service/reader/grades/formatted/`
+8. This generates a new file `fall_2018.csv` in `berkeleytime/berkeleytime/backend/grades/resource/formatted/`
 9. Commit and push these changes to staging.
 10. Wait a bit for the staging to deploy (~15-20 min at most)
 11. Check out and follow the sets of [Setting Up Kubernetes](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Kubernetes).
