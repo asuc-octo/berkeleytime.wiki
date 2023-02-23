@@ -25,5 +25,4 @@ To update grades, first retrieve the grade data from CalAnswers.
 9. Wait a bit for the staging to deploy (~15-20 min at most)
 10. Check out and follow the sets of [Setting Up Kubernetes](https://github.com/asuc-octo/berkeleytime/wiki/Setting-Up-Kubernetes).
 11. SSH into the berekelytime-stage pod per the instructions of #11. Then run `python manage.py grade fall 2018` to update the database.
-
-Note that you can do all of this without pushing to production, because production and staging share the same database.
+12. Ensure that the database update works for staging, and then deploy and run the same command on prod!
