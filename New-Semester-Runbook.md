@@ -28,13 +28,13 @@ Here are the Term ID that will be needed for the SIS API (pattern should be pret
 ```
 Please do this on a new branch off of MASTER!
 
-1. In `berkeleytime/config/finals/semesters` make a copy of `[spring OR fall][20xx].py` (name it appropriately) and modify it to match the information for the finals schedule for the new semester (you will need to modify both dictionaries and the function mapper). Final schedules can be found [here](http://registrar.berkeley.edu/sis-SC-message).
+1. In `backend/berkeleytime/config/finals/semesters`, make a copy of `[spring OR fall][20xx].py` (name it appropriately) and modify it to match the information for the finals schedule for the new semester (you will need to modify both dictionaries and the function mapper). Final schedules can be found [here](http://registrar.berkeley.edu/sis-SC-message).
 
-2. Within `berkeleytime/config/semesters` make a copy of `[spring OR fall][20xx].py` (name it appropriately) and modify it to match the information (semester ID for the API) for the new `CURRENT_SEMESTER` semester you are upgrading to. Be sure to change the `berkeleytime.config.finals.semester.*` import to the file created above.
+2. Within `backend/berkeleytime/config/semesters`, make a copy of `[spring OR fall][20xx].py` (name it appropriately) and modify it to match the information (semester ID for the API) for the new `CURRENT_SEMESTER` semester you are upgrading to. Be sure to change the `berkeleytime.config.finals.semester.*` import to the file created above. This information is available on the [registrar's calendar](https://registrar.berkeley.edu/Calendar/).
 
-3. In `berkeleytime/settings.py` update the import so that you are importing the correct global variables from `config.semesters`.
+3. In `backend/berkeleytime/settings.py`, update the import so that you are importing the correct global variables from `config.semesters`.
 
-4. Update `berkeleytime/config/general.py`. Make sure you update everything in this file!!!
+4. Update `backend/berkeleytime/config/general.py`. Make sure you update everything in this file!!!
 
 5. Run make up, and ssh into the backend docker container. Run the update job (update-data.sh) and make sure everything works. Then deploy to staging.
 
