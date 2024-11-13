@@ -33,3 +33,4 @@ This guide assumes basic experience with SSH.
 ## Architecture
 
 Berkeleytime uses a microservices architecture, like many larger projects and products. A microservice architecture provides many benefits in scaling, fault-tolerance, and flexibility that a monolith architecture lacks. With these advantages comes with disadvantages, the largest being the additional complexity.
+![Berkeleytime System Architectural Design](https://github.com/user-attachments/assets/f357c0bd-fe56-457f-9d43-ccf0880988c2)
