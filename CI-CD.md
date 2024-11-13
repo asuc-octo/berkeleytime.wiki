@@ -8,18 +8,18 @@ The deployment process is different for development, staging, and production env
 ### Development
 
 1. Go to the [actions page](https://github.com/asuc-octo/berkeleytime/actions).
-![Github Actions Page](/assets/cicd/github-actions-page.png)
+![Github Actions Page](https://github.com/user-attachments/assets/c68528ab-dddc-42a9-b5d1-b8e0a57c4224)
 
 2. Ensure "Deploy to Development" is the selected action on the left sidebar.
-![Deploy to Development Sidebar Button](/assets/cicd/dev-sidebar-button.png)
+![Deploy to Development Sidebar Button](https://github.com/user-attachments/assets/4cb49b39-3fb2-4d73-93a3-87e3261b1430)
 
 3. Navigate to the "Run workflow" button on the right. Select your branch and input a time to live in hours. Please keep this value a reasonable number.
-![Deploy to Development Action Menu](/assets/cicd/dev-run-workflow-menu.png)
+![Deploy to Development Action Menu](https://github.com/user-attachments/assets/ec156ddc-f06b-44c0-8722-9bf71c8a4687)
 
 4. Once the action starts running, click into the action and watch the status of each step. If the deployment fails, the action will fail as well.
-![Deploy to Development Action Running](/assets/cicd/dev-action-running.png)
+![Deploy to Development Action Running](https://github.com/user-attachments/assets/5e1b56e4-e811-4261-b62e-5cef184edb2b)
 You can view the logs of each step by navigating the left sidebar.
-![Deploy to Development Action Logs](/assets/cicd/dev-action-running-logs.png)
+![Deploy to Development Action Logs](https://github.com/user-attachments/assets/22bbcfd2-4ff0-4d5e-af6b-344c6045d356)
 
 5. After the action succeeds, go to `www.abcdefg.stanfurdtime.com`, where `abcdefg` is the first 7 characters of the latest commit's hash. This is also shown on the summary tab of an action workflow.
 Here is an example successful deploy's output log of the "Deploy with SSH" step:
