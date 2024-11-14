@@ -1,8 +1,8 @@
-## How to Deploy
+# How to Deploy
 
 The deployment process is different for development, staging, and production environments.
 
-### Development
+## Development
 
 1. Go to the [actions page](https://github.com/asuc-octo/berkeleytime/actions).
 ![Github Actions Page](https://github.com/user-attachments/assets/c68528ab-dddc-42a9-b5d1-b8e0a57c4224)
