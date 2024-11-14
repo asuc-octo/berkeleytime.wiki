@@ -1,6 +1,4 @@
-# Infrastructure
-
-## Onboarding
+# Onboarding
 
 The production website is hosted on a remote machine supplied by [the OCF](https://www.ocf.berkeley.edu/). Connecting to this machine requires SSH.
 
@@ -30,14 +28,14 @@ This guide assumes basic experience with SSH.
     # as opposed to root@hozer-51.ocf.berkeley.edu
     ```
 
-## Architecture
+# Architecture
 
 Berkeleytime uses a microservices architecture, like many larger projects and products. A microservice architecture provides many benefits in scaling, fault-tolerance, and flexibility that a monolith architecture lacks. With these advantages comes with disadvantages, the largest being the additional complexity.
 
 Here is a diagram describing a simplified version of the system architecture.
 ![Berkeleytime System Architectural Design](https://github.com/user-attachments/assets/52f055db-8d2f-4c84-833e-9398b4c023e0)
 
-## Kubernetes & Helm
+# Kubernetes & Helm
 
 [Kubernetes](https://kubernetes.io/) is a container orchestrator, a fundamental piece of our microservice architecture. It is a complex system with many different components. Fortunately, the documentation is decently well-written. The [concepts page](https://kubernetes.io/docs/concepts/) is a good place to start.
 
