@@ -41,13 +41,13 @@ Here is a diagram describing a simplified version of the system architecture.
 
 [Helm](https://helm.sh/) is a package manager for Kubernetes. It allows us to build Kubernetes resources that are easily configurable and reusable. For simplicity, we try to keep all of our Kubernetes resources defined with helm, as opposed to some being defined with raw resource definitions and some with helm charts.
 
+## Useful Commands
+
 > [!TIP]
 > On `hozer-51`, `k` is an alias for `kubectl` and `h` is an alias for `helm`.
 
 > [!IMPORTANT]
 > The default namespace has been set as `bt`.
-
-Here are a few useful commands:
 
 - `k get pods`
 
