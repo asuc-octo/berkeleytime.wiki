@@ -1,6 +1,3 @@
-# Continuous Integration/Continuous Deployment
-
-
 ## How to Deploy
 
 The deployment process is different for development, staging, and production environments.
