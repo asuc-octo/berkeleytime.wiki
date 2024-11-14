@@ -51,14 +51,39 @@ Here is a diagram describing a simplified version of the system architecture.
 
 Here are a few useful commands:
 
-| Command | Description |
-| ------- | ----------- |
-| `k get pods` | View all running pods. |
-| `k get pods -l env=[dev\|stage\|prod]` | View all running pods in a specified environment. |
-| `k logs [pod name]` | View logs of a pod. You can get a pod's name with `k get pods`. |
-| `k describe pod [pod name]` | View a description of a pod. Useful for when pod is failing to startup, thus not showing any logs. |
-| `k exec -it [pod name] -- [command]` | Execute a command inside a pod. The command can be `bash`, which will start a shell inside the pod and allow for more commands. |
-| `k get deploy` | View all running deployments. |
-| `k get deploy -l env=[dev\|stage\|prod]` | View all running deployments in a specified environment. |
-| `k rollout restart deploy/[deploy name]` | Manually restart a deployment. |
-| `h list` | List helm chart installations. |
+- `k get pods`
+
+    View all running pods.
+
+- `k get pods -l env=[dev\|stage\|prod]`
+
+    View all running pods in a specified environment.
+
+- `k logs [pod name]`
+
+    View logs of a pod. You can get a pod's name with `k get pods`.
+
+- `k describe pod [pod name]`
+
+    View a description of a pod. Useful for when pod is failing to startup, thus not showing any logs.
+
+- `k exec -it [pod name] -- [command]`
+
+    Execute a command inside a pod. The command can be `bash`, which will start a shell inside the pod and allow for more commands.
+
+- `k get deploy`
+
+    View all running deployments.
+
+- `k get deploy -l env=[dev\|stage\|prod]`
+
+    View all running deployments in a specified environment.
+
+- `k rollout restart deploy/[deploy name]`
+
+    Manually restart a deployment.
+
+- `h list`
+
+    List helm chart installations.
+
