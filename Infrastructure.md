@@ -13,7 +13,8 @@ This guide assumes basic experience with SSH.
     ```
     The SSH password can be found in the pinned messages of the \#backend staff channel in discord.
 
-    Please add an identifying comment to your public key! For example, your Berkeley email suffices.
+> [!IMPORTANT]
+> Please add an identifying comment to your public key! For example, your Berkeley email suffices. This helps significantly with key management. 
 2. (Optional) Add `hozer-51` to your `~/.ssh/config` file:
     ```bash
     # Begin Berkeleytime hozer config
