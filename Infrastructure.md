@@ -178,4 +178,4 @@ Here is a diagram describing a simplified version of the system architecture.
 
 - `helm list --short | grep "^bt-dev-app" | xargs -L1 helm uninstall`
 
-    Uninstalls all development environment deploys. Specifically, list then filters for helm charts with prefix `bt-dev-app`, then uninstalls them all.
+    Uninstalls all development environment deploys. Specifically, list then filters for helm charts with prefix `bt-dev-app`, then uninstalls them all. As of November 14, 2024, there is no limit on the number of dev deploys. There is a noticeable amount of lag when there exceeds about 8 dev deploys. 
