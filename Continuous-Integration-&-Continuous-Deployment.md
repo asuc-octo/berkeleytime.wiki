@@ -34,7 +34,7 @@ The deployment process is different for development, staging, and production env
 
     </details>
 
-5. After the action succeeds, go to `www.abcdefg.stanfurdtime.com`, where `abcdefg` is the first 7 characters of the latest commit's hash. This is also shown on the summary tab of an action workflow.
+5. After the action succeeds, go to `www.abcdefg.dev.stanfurdtime.com`, where `abcdefg` is the first 7 characters of the latest commit's hash. This is also shown on the summary tab of an action workflow.
 
     <details><summary>Example Success Deployment Log</summary>
 
